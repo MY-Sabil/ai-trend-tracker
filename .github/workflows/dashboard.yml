@@ -38,6 +38,7 @@ jobs:
       - run: python build_dashboard.py
       - run: node --check dashboard/app.js
       - run: node --check dashboard/movement.js
+      - run: node --check dashboard/race.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard

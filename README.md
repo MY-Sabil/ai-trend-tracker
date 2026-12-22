@@ -10,7 +10,9 @@ TrendScope turns weekly GitHub snapshots into an interactive archive. Explore AI
 
 Run `python build_dashboard.py` from the repository root with Python 3.11 or later, then open `dashboard/index.html`. No API key, web server, package installation or live GitHub connection is needed to explore existing reports. The generated `dashboard/data.js` is ignored by Git.
 
-- **Overview** opens with a comparison of two weekly samples. Press **Play weeks** to watch the ranking change. Select a topic to follow its history and inspect both weeks’ projects. Use **Stars** or **Repos** to change the ranking metric.
+- **Trend race** compares two to six topics on a shared line graph. Press **Play weeks** to watch the ranking change. Use the slider or click a week to inspect a crossover. Choose **Stars** or **Repos** and adjust playback from 0.5× to 4×. The line chart keeps a fixed scale throughout playback. Ranking bars show each topic relative to that week's leader.
+- **Add topic** includes another predefined theme. **Track** adds a custom search to the graph. At six topics the next addition replaces the last entry. Remove a topic with × or restore the default lineup with **Reset**.
+- Below the race, select a topic in the weekly comparison to inspect both weeks’ projects.
 - **Track** matches every keyword you enter against a project's name, description excerpt and GitHub tags. For example, try `TikTok`. The Topics view uses [consistent keyword rules](dashboard/movement.js) and the GitHub tags view matches exact tags. Topics can overlap.
 - **New**, **Returned** and **Gone** refer to first observations, returns after a gap and dropouts in the weekly sample. The three tag highlights show the largest change in each group. A project can leave the weekly sample while remaining active on GitHub.
 - **Snapshot totals** has four selectable metrics. Switch the chart between six weeks, twelve weeks and all available weekly samples. Click a point to open its snapshot.

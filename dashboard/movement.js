@@ -141,7 +141,7 @@ function playWeeks() {
     const next = weeks[weeks.indexOf(report()) + 1];
     if (next) stepTo(next);
     if (!next || next === weeks.at(-1)) stopReplay();
-  }, 2000);
+  }, 2000 / raceSpeed);
   drawMovement();
 }
 function movementData(weeks, pos) {
@@ -450,6 +450,7 @@ function drawMovement() {
     '">Stars</button><button data-count="repos" class="' +
     (!byStars ? "active" : "") +
     '">Repos</button></div></div>' +
+    '<div id="race"></div>' +
     tagHighlights(weeks, pos) +
     '<div class="compareGrid"><div class="moving"><div class="moveFilters"><select id="topicMode" aria-label="Topic source"><option>Topics</option><option ' +
     (byTag ? "selected" : "") +
@@ -483,6 +484,7 @@ function drawMovement() {
       : "Select another filter to compare topics.") +
     "</aside></div>" +
     '<div class="explain"><span>New = first weekly match · Returned = back after a gap · Gone = absent this week</span><details><summary>How topics are matched</summary><p>Topics use consistent keyword rules on project names, description excerpts and GitHub tags. Track searches for every word you enter as a substring. GitHub tags compare exact tags. A project can match several topics. Zero means no match in this sample. The graph shows all weekly snapshots, with the selected week highlighted. Star changes compare sample totals across different projects.</p></details></div></section>';
+  drawRace(weeks,pos);
   if (replay && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     for (const b of host.querySelectorAll("[data-topic-id]")) {
       const old = lastRows.get(topics[b.dataset.topicId].name);
@@ -533,10 +535,11 @@ function drawMovement() {
     const input = e.target.querySelector("input").value.trim();
     custom = cleanText(input) ? input : "";
     focusTopic = custom ? "Search · " + custom : "";
+    if (custom) addRacer(focusTopic);
     movementFilter = "All";
     drawMovement();
     if (innerWidth < 901)
-      $("#topicDetail").scrollIntoView({ block: "nearest" });
+      $("#race").scrollIntoView({ block: "nearest" });
   };
 }
 document.addEventListener("click", (e) => {

@@ -1,0 +1,256 @@
+#race {
+  padding: 20px 22px 15px;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(145deg, #181926, #12141f);
+}
+.raceHead,
+.raceLegend,
+.raceFoot,
+.runner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.raceHead {
+  flex-wrap: wrap;
+}
+.raceHead h2 {
+  margin-right: 10px;
+}
+.raceLegend {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.raceLegend button,
+.raceLegend select,
+#speed {
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+.raceLegend button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #202231;
+  color: #b3b6ca;
+  border: 1px solid #333647;
+}
+.raceLegend button:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--rc);
+  border-radius: 50%;
+}
+.raceLegend span {
+  color: #ededf8;
+  max-width: 155px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.raceLegend button:disabled {
+  opacity: 1;
+}
+.raceLegend select {
+  max-width: 114px;
+  color: #cebaff;
+}
+#defaultTopics {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.raceBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 28%);
+  gap: 12px;
+  margin: 21px 0 14px;
+}
+.racePlot {
+  min-height: 227px;
+  margin: 10px 32px 30px 45px;
+  position: relative;
+}
+.raceGrid {
+  position: absolute;
+  width: 100%;
+  border-bottom: 1px dashed #36394b;
+}
+.raceGrid small,
+.raceDate {
+  position: absolute;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.raceGrid small {
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+.raceDate {
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+.racePlot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.racePlot button {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform: translateX(-50%);
+  max-width: 42px;
+}
+#race .racePlot button:hover {
+  background: #ffffff0a;
+  border-inline: 1px solid #ffffff20;
+}
+.raceCursor {
+  height: 100%;
+  position: absolute;
+  border-left: 1px solid #ffffff50;
+}
+.raceDot {
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #171821;
+  border-radius: 50%;
+}
+.leaderboard {
+  border-left: 1px solid #323445;
+  padding-left: 23px;
+  align-self: center;
+}
+.leaderboard > .row {
+  margin-bottom: 8px;
+}
+.runner {
+  height: 45px;
+  font-size: 13px;
+}
+.runner small {
+  width: 11px;
+  text-align: center;
+}
+.runner > div {
+  flex: 1;
+  min-width: 0;
+}
+.runner .row span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.runner b {
+  font-weight: 600;
+  color: var(--rc);
+}
+.lane,
+.lane div {
+  height: 6px;
+  border-radius: 5px;
+  background: #292c3b;
+  margin-top: 5px;
+}
+.lane div {
+  background: var(--rc);
+}
+.raceFoot {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.raceFoot span {
+  color: #dbd1ff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  max-width: 45%;
+}
+.raceFoot label {
+  border: 0;
+  padding: 0;
+  background: none;
+  margin-left: auto;
+  font-size: 12px;
+}
+#seek {
+  flex: 1;
+  max-width: 36%;
+  padding: 0;
+  min-width: 0;
+  accent-color: #af90ff;
+  cursor: pointer;
+}
+#race p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  .raceBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .leaderboard {
+    border-left: 0;
+    padding: 0;
+  }
+  .runner {
+    height: 38px;
+  }
+  .raceHead h2 {
+    order: -2;
+  }
+  #defaultTopics {
+    order: -1;
+  }
+  .raceFoot {
+    flex-wrap: wrap;
+  }
+  .raceFoot span {
+    max-width: 100%;
+    width: 100%;
+  }
+  #seek {
+    max-width: none;
+  }
+}
+@media (max-width: 600px) {
+  #race {
+    padding: 13px;
+  }
+  .racePlot {
+    min-height: 175px;
+    margin: 5px 17px 25px 32px;
+  }
+  .raceGrid small,
+  .raceDate {
+    font-size: 10px;
+  }
+  .raceGrid small {
+    right: calc(100% + 5px);
+  }
+  .raceLegend button,
+  .raceLegend select {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .raceLegend {
+    gap: 4px;
+  }
+  .raceBody {
+    margin: 16px 0 9px;
+  }
+  .runner {
+    font-size: 12px;
+    height: 34px;
+  }
+  .raceDot {
+    width: 8px;
+    height: 8px;
+  }
+}

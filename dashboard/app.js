@@ -50,7 +50,7 @@ const tabs = {
     "Overview",
     "grid",
     "What changed this week?",
-    "Compare topics across GitHub snapshots. Select a topic to see which projects drove the change.",
+    "Play the weekly race to see which topics traded places. Choose your own lineup or track a keyword.",
   ],
   clusters: [
     "Clusters",
