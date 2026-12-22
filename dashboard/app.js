@@ -49,8 +49,8 @@ const tabs = {
   overview: [
     "Overview",
     "grid",
-    "AI trend overview",
-    "Explore weekly GitHub activity, emerging clusters and language shifts.",
+    "What changed this week?",
+    "Compare topics across GitHub snapshots. Select a topic to see which projects drove the change.",
   ],
   clusters: [
     "Clusters",
@@ -399,7 +399,7 @@ function render() {
    .join("")}</select></label></div>`;
   $("#content").innerHTML =
     page === "overview"
-      ? cards() +
+      ? '<div id="movement"></div><h2>Snapshot totals</h2>' + cards() +
         '<div class="grid">' +
         chart() +
         clusters() +
@@ -418,6 +418,7 @@ function render() {
         : page === "repositories"
           ? repoList()
           : stackHistory() + archive();
+  if (page === "overview") drawMovement();
   if ($("#results")) results();
 }
 document.addEventListener("input", (e) => {
@@ -452,6 +453,8 @@ document.addEventListener("change", (e) => {
   render();
 });
 document.addEventListener("click", (e) => {
+  if (e.target.closest("#movement")) return;
+  stopReplay();
   if (e.target.closest("nav a")) reset();
   const b = e.target.closest("button");
   if (!b) return;
@@ -503,6 +506,7 @@ for (const event of ["pointerover", "focusin"])
   });
 addEventListener("scroll", () => ($("#tip").hidden = true), true);
 addEventListener("hashchange", () => {
+  stopReplay();
   if (tab() !== "repositories" && (tab() !== "clusters" || all)) reset();
   render();
   scrollTo(0, 0);

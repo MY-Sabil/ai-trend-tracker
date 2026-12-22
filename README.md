@@ -10,7 +10,10 @@ TrendScope turns weekly GitHub snapshots into an interactive archive. Explore AI
 
 Run `python build_dashboard.py` from the repository root with Python 3.11 or later, then open `dashboard/index.html`. No API key, web server, package installation or live GitHub connection is needed to explore existing reports. The generated `dashboard/data.js` is ignored by Git.
 
-- **Overview** has four selectable metrics. Switch the chart between six weeks, twelve weeks and all available weekly samples. Click a point to open its snapshot.
+- **Overview** opens with a comparison of two weekly samples. Press **Play weeks** to watch the ranking change. Select a topic to follow its history and inspect both weeks’ projects. Use **Stars** or **Repos** to change the ranking metric.
+- **Track** matches every keyword you enter against a project's name, description excerpt and GitHub tags. For example, try `TikTok`. The Topics view uses [consistent keyword rules](dashboard/movement.js) and the GitHub tags view matches exact tags. Topics can overlap.
+- **New**, **Returned** and **Gone** refer to first observations, returns after a gap and dropouts in the weekly sample. The three tag highlights show the largest change in each group. A project can leave the weekly sample while remaining active on GitHub.
+- **Snapshot totals** has four selectable metrics. Switch the chart between six weeks, twelve weeks and all available weekly samples. Click a point to open its snapshot.
 - **Clusters** shows the exported t-SNE map. Select a dot or ranked cluster to inspect its projects and primary languages.
 - **Repositories** searches one report or the entire archive, including unclustered entries. Filter by language or cluster and sort by stars or creation date.
 - **Reports** shows language shares, a generated weekly digest, topic momentum and links to every original export. Topic counts match terms in repository names and the first 300 characters of descriptions. Each heatmap row uses its own peak.

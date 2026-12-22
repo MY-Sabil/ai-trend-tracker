@@ -37,6 +37,7 @@ jobs:
           python-version: '3.11'
       - run: python build_dashboard.py
       - run: node --check dashboard/app.js
+      - run: node --check dashboard/movement.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard

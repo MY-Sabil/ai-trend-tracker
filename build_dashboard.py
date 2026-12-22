@@ -27,6 +27,7 @@ def snapshot(path):
             raise ValueError(f"Star mismatch in {path} for {name}")
         repos.append(dict(name=name, stars=row["stargazers_count"], lang=row["language"] or "Unknown",
                           desc=(row.get("description") or "")[:300], created=row["created_at"][:10],
+                          tags=row.get("topics") or [],
                           group=ids.index(entry["category_id"]) if entry else -1,
                           xy=[entry["x"], entry["y"]] if entry else None))
     if any(mapped.values()) or len(rows) != data["total_repositories_scanned"]:
