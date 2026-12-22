@@ -453,7 +453,8 @@ document.addEventListener("change", (e) => {
   render();
 });
 document.addEventListener("click", (e) => {
-  if (e.target.closest("#movement")) return;
+  // Movement controls can redraw their own section before this listener runs.
+  if (e.composedPath().some((node) => node.id === "movement")) return;
   stopReplay();
   if (e.target.closest("nav a")) reset();
   const b = e.target.closest("button");
