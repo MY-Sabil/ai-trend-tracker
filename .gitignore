@@ -14,3 +14,4 @@ src/__pycache__/
 # *.jsonl
 # archive/
 # clusters/
+/dashboard/data.js

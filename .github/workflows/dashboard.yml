@@ -1,0 +1,55 @@
+name: Publish trend dashboard
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "dashboard/**"
+      - "build_dashboard.py"
+      - "trends/**"
+      - "archive/repos/**"
+      - ".github/workflows/dashboard.yml"
+  workflow_dispatch:
+  # Pushes made with GITHUB_TOKEN do not trigger another push workflow.
+  workflow_run:
+    workflows: ["Weekly AI Trend Tracker"]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trend-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python build_dashboard.py
+      - run: node --check dashboard/app.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
